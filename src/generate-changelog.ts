@@ -1,5 +1,5 @@
 import * as core from '@actions/core'
-import shell from 'shelljs'
+import {execFileSync} from 'child_process'
 
 // Regexes to find the changelog contents within a PR.
 const NEW_FEATURE_REGEX = /^CHANGELOG-NEW-FEATURE:(.*)/gm
@@ -81,12 +81,19 @@ export async function generateChangelog(
   core.info(`Comparing ${currentBranch} with ${previousBranch}`)
 
   // Find all the commits that are in `currentBranch` but not `previousBranch`.
-  const command = shell.exec(
-    `git --no-pager log  ^${previousBranch} ${currentBranch} --pretty=format:%H`,
-    {silent: true}
+  const stdout = execFileSync(
+    'git',
+    [
+      '--no-pager',
+      'log',
+      `^${previousBranch}`,
+      currentBranch,
+      '--pretty=format:%H'
+    ],
+    {encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']}
   )
 
-  const commits = command.stdout
+  const commits = stdout
     .trim()
     .split('\n')
     .filter(s => s)
