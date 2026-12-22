@@ -27,7 +27,7 @@
         "@actions/core": "^2.0.3",
         "@octokit/graphql": "^9.0.5",
         "https": "^1.0.0",
-        "octokit": "^4.1.2",
+        "octokit": "^5.0.7",
         "util": "^0.12.4"
     },
     "overrides": {
